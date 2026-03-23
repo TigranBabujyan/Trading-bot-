@@ -46,6 +46,7 @@ LEVERAGE_CONFIG = {
     "trend_follower": 7,      # 5–10x trend following
     "grid_bot": 2,            # Low leverage for grid
     "funding_rate_arb": 1,    # Delta-neutral, no directional leverage
+    "power_law": 5,           # Moderate leverage — outlier hunting
 }
 
 # ─── Risk Management ───────────────────────────────────────────────────────────
@@ -119,6 +120,15 @@ FUNDING_RATE_ARB_CONFIG = {
     "pairs": FUTURES_PAIRS,
 }
 
+# ─── Power Law Strategy Toggle ────────────────────────────────────────────────
+# When True: bot operates in "Outlier Hunter" mode
+#   - Wide-net entries, no take-profit, dynamic trailing stop
+#   - Low win rate (~10-20%) but catches massive outlier moves
+#   - Tiny fixed risk per trade (0.5% equity) to "stay in the game"
+# When False: Normal Distribution mode (existing rule-based strategies)
+#   - Higher win rate (50-70%), fixed TP/SL, consistent returns
+USE_POWER_LAW_STRATEGY = False
+
 # ─── Enabled Strategies ────────────────────────────────────────────────────────
 ENABLED_STRATEGIES = {
     "momentum_scalper": True,
@@ -126,7 +136,12 @@ ENABLED_STRATEGIES = {
     "grid_bot": True,
     "trend_follower": True,
     "funding_rate_arb": True,
+    "power_law": False,   # Enabled automatically when USE_POWER_LAW_STRATEGY=True
 }
+
+# ─── On-Chain API Keys (optional) ─────────────────────────────────────────────
+CRYPTOQUANT_API_KEY = os.getenv("CRYPTOQUANT_API_KEY", "")
+GLASSNODE_API_KEY = os.getenv("GLASSNODE_API_KEY", "")
 
 # ─── Monitoring ────────────────────────────────────────────────────────────────
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")

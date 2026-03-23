@@ -7,9 +7,16 @@ python-dotenv==1.0.1
 aiohttp==3.9.3
 websockets==12.0
 asyncio==3.4.3
-pytest==8.1.1
-pytest-asyncio==0.23.5
-colorama==0.4.6
-tabulate==0.9.0
 requests==2.31.0
 scipy==1.12.0
+tabulate==0.9.0
+colorama==0.4.6
+
+# ML / AI (Phase 4 — install when ready to train models)
+# torch==2.2.0
+# xgboost==2.0.3
+# scikit-learn==1.4.0
+
+# Testing
+pytest==8.1.1
+pytest-asyncio==0.23.5
